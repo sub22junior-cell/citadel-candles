@@ -1,0 +1,19 @@
+name: Свічки за листопад 2026
+
+on:
+  workflow_dispatch:
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Завантажити свічки
+        run: python candles.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: candles_2026-11
+          path: candles_2026-11.zip
